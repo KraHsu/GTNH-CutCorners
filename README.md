@@ -140,6 +140,23 @@ do not physically assemble the structure or measure underground-field depletion.
 The full prior processing/mining regression suite passes, and all 187,204 GT
 recipe rows remain unchanged. [Current results and limits](integration/verified-runtime.6-2.9.0.json).
 
+Runtime.7 fixes premature basic-pump shutdown. Native GT checks whether the pipe
+can descend before rebuilding an empty fluid queue. At a solid bottom this can
+switch the pump off even when another layer still contains oil; it reproduces
+at both native speed and 5×. Before that automatic shutdown, the patch performs
+one native queue rebuild and continues only if it finds candidates. A retry that
+makes no extraction or descent progress may still stop, avoiding an endless
+rescan of stale candidates. Manual stops and power/output gates remain native.
+The fix follows the enabled/gregTech/pumping switches, including at multiplier 1.
+
+In the isolated GTNH 2.9.0 world, the old MV pump stopped after 1000 mB with two
+BC oil sources remaining; the fixed pump extracted all 3000 mB at both 1× and 5×,
+then stopped normally. Eight shutdown scenarios and the existing 16 basic-pump,
+six pipe-movement, energy-persistence, stacking and oil-drill cases passed.
+These use real registered pump code and world blocks with a base-tile test
+adapter; they are not a replay of the production world's exact historical ticks.
+[Runtime.7 evidence](integration/verified-runtime.7-2.9.0.json).
+
 The audit tools are separate from runtime code:
 
 1. `CoverageScan.java` uses ASM 9.9.1 (`asm` and `asm-tree`) and Java 25 to inventory effective multi-release JAR classes and timer writes. Arguments: `MODS_DIRECTORY OUTPUT_DIRECTORY [SRG_MINECRAFT_JAR]`.

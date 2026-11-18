@@ -1,0 +1,997 @@
+{
+  "version": "v1.4.0-runtime.7",
+  "GTNH": "2.9.0",
+  "Java": 25,
+  "jar": "CutCorners-v1.4.0-runtime.7+2.9.0.jar",
+  "sha256": "405a7aa04346ba26ee5848d2ab7932c8298ab5fd23726756f5975afa584bcce1",
+  "bytes": 215894,
+  "unit_tests": 12,
+  "unit_failures": 0,
+  "build": "passed",
+  "baseline_shutdown": {
+    "baseline": true,
+    "cases": [
+      {
+        "speed": 1,
+        "mode": "normal",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "normal",
+        "first_stop_tick": 220,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 51,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 220,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "off",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "disabled",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "gtechoff",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "exhausted",
+        "first_stop_tick": 220,
+        "remaining_oil_sources": 0,
+        "output_mB": 0,
+        "EU": 0,
+        "trace": [
+          {
+            "tick": 220,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 0
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "manual",
+        "first_stop_tick": 201,
+        "remaining_oil_sources": 2,
+        "output_mB": 0,
+        "EU": 0,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 1,
+            "allowed": false,
+            "fluid_mB": 0
+          }
+        ]
+      }
+    ],
+    "status": "passed"
+  },
+  "fixed_shutdown": {
+    "baseline": false,
+    "cases": [
+      {
+        "speed": 1,
+        "mode": "normal",
+        "first_stop_tick": 400,
+        "remaining_oil_sources": 0,
+        "output_mB": 3000,
+        "EU": 768,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 321,
+            "queue": 1,
+            "allowed": true,
+            "fluid_mB": 2000
+          },
+          {
+            "tick": 361,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 3000
+          },
+          {
+            "tick": 400,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 3000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "normal",
+        "first_stop_tick": 240,
+        "remaining_oil_sources": 0,
+        "output_mB": 3000,
+        "EU": 153,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 220,
+            "queue": 2,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 225,
+            "queue": 1,
+            "allowed": true,
+            "fluid_mB": 2000
+          },
+          {
+            "tick": 233,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 3000
+          },
+          {
+            "tick": 240,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 3000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "off",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "disabled",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "gtechoff",
+        "first_stop_tick": 300,
+        "remaining_oil_sources": 2,
+        "output_mB": 1000,
+        "EU": 256,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 1000
+          },
+          {
+            "tick": 300,
+            "queue": 2,
+            "allowed": false,
+            "fluid_mB": 1000
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "exhausted",
+        "first_stop_tick": 220,
+        "remaining_oil_sources": 0,
+        "output_mB": 0,
+        "EU": 0,
+        "trace": [
+          {
+            "tick": 220,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 0
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "manual",
+        "first_stop_tick": 201,
+        "remaining_oil_sources": 2,
+        "output_mB": 0,
+        "EU": 0,
+        "trace": [
+          {
+            "tick": 201,
+            "queue": 1,
+            "allowed": false,
+            "fluid_mB": 0
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "stale",
+        "first_stop_tick": 320,
+        "remaining_oil_sources": 0,
+        "output_mB": 0,
+        "EU": 0,
+        "trace": [
+          {
+            "tick": 220,
+            "queue": 2,
+            "allowed": true,
+            "fluid_mB": 0
+          },
+          {
+            "tick": 300,
+            "queue": 0,
+            "allowed": true,
+            "fluid_mB": 0
+          },
+          {
+            "tick": 320,
+            "queue": 0,
+            "allowed": false,
+            "fluid_mB": 0
+          }
+        ]
+      }
+    ],
+    "status": "passed"
+  },
+  "pump_regression": {
+    "basic_pumps": [
+      {
+        "tier": 1,
+        "speed": 1,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 80,
+        "extraction_ticks": [
+          1,
+          81,
+          161,
+          241,
+          321
+        ],
+        "action_EU": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "total_EU": 320,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [
+          1,
+          17,
+          33,
+          49,
+          65
+        ],
+        "action_EU": [
+          12,
+          13,
+          13,
+          13,
+          13
+        ],
+        "total_EU": 64,
+        "output_mB": 5000
+      },
+      {
+        "tier": 2,
+        "speed": 1,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 40,
+        "effective_interval": 40,
+        "extraction_ticks": [
+          1,
+          41,
+          81,
+          121,
+          161
+        ],
+        "action_EU": [
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "total_EU": 1280,
+        "output_mB": 5000
+      },
+      {
+        "tier": 2,
+        "speed": 5,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 40,
+        "effective_interval": 8,
+        "extraction_ticks": [
+          1,
+          9,
+          17,
+          25,
+          33
+        ],
+        "action_EU": [
+          51,
+          51,
+          51,
+          51,
+          52
+        ],
+        "total_EU": 256,
+        "output_mB": 5000
+      },
+      {
+        "tier": 3,
+        "speed": 1,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 20,
+        "effective_interval": 20,
+        "extraction_ticks": [
+          1,
+          21,
+          41,
+          61,
+          81
+        ],
+        "action_EU": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "total_EU": 5120,
+        "output_mB": 5000
+      },
+      {
+        "tier": 3,
+        "speed": 5,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 20,
+        "effective_interval": 4,
+        "extraction_ticks": [
+          1,
+          5,
+          9,
+          13,
+          17
+        ],
+        "action_EU": [
+          204,
+          205,
+          205,
+          205,
+          205
+        ],
+        "total_EU": 1024,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "normal",
+        "fluid": "water",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [
+          1,
+          17,
+          33,
+          49,
+          65
+        ],
+        "action_EU": [
+          12,
+          13,
+          13,
+          13,
+          13
+        ],
+        "total_EU": 64,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "off",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 80,
+        "extraction_ticks": [
+          1,
+          81,
+          161,
+          241,
+          321
+        ],
+        "action_EU": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "total_EU": 320,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "disabled",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 80,
+        "extraction_ticks": [
+          1,
+          81,
+          161,
+          241,
+          321
+        ],
+        "action_EU": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "total_EU": 320,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "gtechoff",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 80,
+        "extraction_ticks": [
+          1,
+          81,
+          161,
+          241,
+          321
+        ],
+        "action_EU": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "total_EU": 320,
+        "output_mB": 5000
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "unpowered",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [],
+        "action_EU": [],
+        "total_EU": 0,
+        "output_mB": 0
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "lowpower",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [],
+        "action_EU": [],
+        "total_EU": 0,
+        "output_mB": 0
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "stopped",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [],
+        "action_EU": [],
+        "total_EU": 0,
+        "output_mB": 0
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "full",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 16,
+        "extraction_ticks": [],
+        "action_EU": [],
+        "total_EU": 0,
+        "output_mB": 0
+      },
+      {
+        "tier": 1,
+        "speed": 5,
+        "mode": "flowing",
+        "fluid": "lava",
+        "native_interval": 20,
+        "effective_interval": 4,
+        "extraction_ticks": [
+          1,
+          5,
+          9,
+          13,
+          17
+        ],
+        "action_EU": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "total_EU": 16,
+        "output_mB": 0
+      },
+      {
+        "tier": 1,
+        "speed": 1000,
+        "mode": "normal",
+        "fluid": "lava",
+        "native_interval": 80,
+        "effective_interval": 1,
+        "extraction_ticks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "action_EU": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total_EU": 0,
+        "output_mB": 5000
+      }
+    ],
+    "registered_pump_tiers": [
+      1,
+      2,
+      3
+    ],
+    "pipe_movement": [
+      {
+        "speed": 1,
+        "retract": false,
+        "first_action_tick": 100,
+        "pipe_count_changed_by": 1
+      },
+      {
+        "speed": 1,
+        "retract": true,
+        "first_action_tick": 5,
+        "pipe_count_changed_by": 1
+      },
+      {
+        "speed": 5,
+        "retract": false,
+        "first_action_tick": 20,
+        "pipe_count_changed_by": 1
+      },
+      {
+        "speed": 5,
+        "retract": true,
+        "first_action_tick": 1,
+        "pipe_count_changed_by": 1
+      },
+      {
+        "speed": 1000,
+        "retract": false,
+        "first_action_tick": 1,
+        "pipe_count_changed_by": 1
+      },
+      {
+        "speed": 1000,
+        "retract": true,
+        "first_action_tick": 1,
+        "pipe_count_changed_by": 1
+      }
+    ],
+    "saved_energy_carry": {
+      "saved_remainder": 4,
+      "first_action_EU": 12,
+      "after_load_action_EU": 13
+    },
+    "stacked": [
+      {
+        "speed": 1,
+        "lower_timer_after_upper_tick": 79,
+        "upper_extracts": false
+      },
+      {
+        "speed": 5,
+        "lower_timer_after_upper_tick": 75,
+        "upper_extracts": false
+      }
+    ],
+    "oil_drill_native_clock": [
+      {
+        "speed": 1,
+        "mode": "normal",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 1,
+            "EU": 2
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "normal",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 5,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 5,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 5,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 5,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 5,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 5,
+            "EU": 2
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "off",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 1,
+            "EU": 2
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "disabled",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 1,
+            "EU": 2
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "gtechoff",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 1,
+            "EU": 2
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 1,
+            "EU": 2
+          }
+        ]
+      },
+      {
+        "speed": 5,
+        "mode": "unpowered",
+        "drills": [
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill2",
+            "progress": 0,
+            "EU": 0
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill3",
+            "progress": 0,
+            "EU": 0
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfiniteLegacy",
+            "progress": 0,
+            "EU": 0
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill4",
+            "progress": 0,
+            "EU": 0
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrill1",
+            "progress": 0,
+            "EU": 0
+          },
+          {
+            "class": "gregtech.common.tileentities.machines.multi.MTEOilDrillInfinite",
+            "progress": 0,
+            "EU": 0
+          }
+        ]
+      }
+    ],
+    "limits": "Real basic-pump source removal, fluid output and EU. Oil drills use native productive ticks; physical structure assembly, world oil depletion and every output-hatch topology are not exercised.",
+    "status": "passed"
+  },
+  "production_deployed": false,
+  "limits": [
+    "Real GT pump ticks and BC oil blocks with a base-tile adapter in an isolated full-pack server.",
+    "Not an exact tick replay of the historical production incident.",
+    "No live server restart, world change or mod replacement."
+  ]
+}

@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.util.*;
 
 /** Native MTEPump world removal/output/energy tests; oil drill productive loop probes. */
-public final class PumpChecks extends NativeChecks {
+public class PumpChecks extends NativeChecks {
     static int fixture;
     static class PumpBase extends Base {
         final int x = 4000 + 32 * fixture++, y = 160, z = 4000;
