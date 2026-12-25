@@ -16,9 +16,9 @@ public abstract class MTECokeOvenMixin extends MTEEnhancedMultiBlockBase<MTECoke
     protected MTECokeOvenMixin(String name) { super(name); }
     // Change the increment before its duplicated value is used for completion.
     // Leave structure checks, inventory consumption and output logic native.
-    @ModifyConstant(method = "checkRecipeProgress", constant = @Constant(intValue = 1), require = 1,
+    @ModifyConstant(method = "checkRecipeProgress", constant = @Constant(intValue = 1), require = 1, allow = 1,
         slice = @Slice(
-            from = @At(value = "FIELD", target = "Lgregtech/common/tileentities/machines/multi/MTECokeOven;mProgresstime:I", opcode = Opcodes.GETFIELD, ordinal = 0),
+            from = @At(value = "FIELD", target = "Lgregtech/common/tileentities/machines/multi/MTECokeOven;mProgresstime:I", opcode = Opcodes.GETFIELD, ordinal = 1),
             to = @At(value = "FIELD", target = "Lgregtech/common/tileentities/machines/multi/MTECokeOven;mProgresstime:I", opcode = Opcodes.PUTFIELD, ordinal = 0)))
     private int cc$productiveIncrement(int original) {
         return RuntimeProgress.increment(this, mProgresstime, mMaxProgresstime);

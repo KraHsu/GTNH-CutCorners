@@ -1,9 +1,5 @@
 package com.github.wohaopa.GTNHModify;
 
-import net.minecraftforge.client.ClientCommandHandler;
-
-import com.github.wohaopa.GTNHModify.client.command.GTNHModifyCommand;
-
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 
 public class ClientProxy extends CommonProxy {
@@ -14,7 +10,5 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-
-        ClientCommandHandler.instance.registerCommand(new GTNHModifyCommand());
     }
 }

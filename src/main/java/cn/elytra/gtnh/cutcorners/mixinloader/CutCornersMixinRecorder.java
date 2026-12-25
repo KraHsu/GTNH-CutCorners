@@ -51,19 +51,18 @@ public final class CutCornersMixinRecorder {
         }
     }
 
-    // only exists before build
-    private static List<NotApplied> notApplied = new ArrayList<>();
-    // only exists after build
+    private static final List<NotApplied> notApplied = new ArrayList<>();
     private static List<IChatComponent> messages;
 
-    static void notApplied(String mixinClass, String reason) {
+    static synchronized void notApplied(String mixinClass, String reason) {
         notApplied.add(new NotApplied(mixinClass, reason));
+        messages = null;
     }
 
-    public static List<IChatComponent> build() {
+    public static synchronized List<IChatComponent> build() {
         if (messages != null) return messages;
         // build messages
-        List<IChatComponent> messages = new ArrayList<>();
+        List<IChatComponent> built = new ArrayList<>();
         for (NotApplied nar : notApplied) {
             ChatHelper.Dsl dsl = ChatHelper.translate("%s Mixin %s is not applied because %s",
                     ChatHelper.text("[CutCorners]")
@@ -76,12 +75,10 @@ public final class CutCornersMixinRecorder {
                         .color(EnumChatFormatting.GRAY)
                         .underlined(true))
                 .color(EnumChatFormatting.RED);
-            messages.add(dsl.build());
+            built.add(dsl.build());
         }
-        // clean up
-        notApplied = null;
-        CutCornersMixinRecorder.messages = messages;
-        return messages;
+        messages = built;
+        return built;
     }
 
 }

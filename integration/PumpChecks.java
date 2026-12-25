@@ -15,6 +15,8 @@ public class PumpChecks extends NativeChecks {
             allowed = true; energy = 1000000000L;
             Object provider = call(world,"getChunkProvider","func_72863_F",new Class<?>[]{});
             call(provider,"loadChunk","func_73158_c",new Class<?>[]{int.class,int.class},x>>4,z>>4);
+            Object air = get(c("net.minecraft.init.Blocks"),"air","field_150350_a");
+            for (int dx = -1; dx <= 6; dx++) for (int dy = -5; dy <= 0; dy++) place(this, dx, dy, air, 0);
         }
         Object block(int bx,int by,int bz)throws Exception {
             return call(world,"getBlock","func_147439_a",new Class<?>[]{int.class,int.class,int.class},bx,by,bz);

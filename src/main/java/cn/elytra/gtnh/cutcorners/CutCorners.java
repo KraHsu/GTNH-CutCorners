@@ -64,7 +64,7 @@ public class CutCorners {
     }
 
     private static boolean isDevEnvironment() {
-        return (boolean) Launch.blackboard.get("fml.deobfuscatedEnvironment");
+        return Launch.blackboard != null && Boolean.TRUE.equals(Launch.blackboard.get("fml.deobfuscatedEnvironment"));
     }
 
     public static void postInit() {

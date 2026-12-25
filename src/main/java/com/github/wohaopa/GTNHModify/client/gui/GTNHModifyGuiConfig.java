@@ -2,26 +2,38 @@ package com.github.wohaopa.GTNHModify.client.gui;
 
 import cn.elytra.gtnh.cutcorners.config.RuntimeConfig;
 import com.github.wohaopa.GTNHModify.GTNHModifyMod;
+import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 import cpw.mods.fml.client.config.GuiConfig;
+import cpw.mods.fml.client.config.IConfigElement;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraftforge.common.config.ConfigElement;
-import net.minecraftforge.common.config.Configuration;
 
-import java.util.function.Supplier;
+import java.util.List;
 
 public class GTNHModifyGuiConfig extends GuiConfig {
 
-    private static final Supplier<Configuration> CONF = () -> ConfigurationManager.getConfig(RuntimeConfig.class);
+    @SuppressWarnings("rawtypes")
+    private static List<IConfigElement> buildConfigElements() {
+        RuntimeConfig.init();
+        try {
+            return ConfigurationManager.getConfigElements(RuntimeConfig.class);
+        } catch (ConfigException e) {
+            throw new IllegalStateException("Failed to build CutCorners config GUI elements", e);
+        }
+    }
 
-    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static String configPath() {
+        RuntimeConfig.init();
+        return GuiConfig.getAbridgedConfigPath(ConfigurationManager.getConfig(RuntimeConfig.class).toString());
+    }
+
     public GTNHModifyGuiConfig(GuiScreen guiScreen) {
         super(
             guiScreen,
-            new ConfigElement(CONF.get().getCategory(Configuration.CATEGORY_GENERAL)).getChildElements(),
+            buildConfigElements(),
             GTNHModifyMod.MOD_ID,
-            true,
-            true,
-            GuiConfig.getAbridgedConfigPath(CONF.get().toString()));
+            false,
+            false,
+            configPath());
     }
 }

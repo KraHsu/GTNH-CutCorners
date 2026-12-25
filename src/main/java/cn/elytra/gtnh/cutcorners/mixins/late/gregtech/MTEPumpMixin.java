@@ -109,13 +109,13 @@ public class MTEPumpMixin {
         return cc$pumpEnergy.charge(original, RuntimeProgress.pumpingSpeed());
     }
 
-    @Inject(method = "saveNBTData", at = @At("TAIL"))
+    @Inject(method = "saveNBTData", at = @At("TAIL"), require = 1)
     private void cc$saveEnergy(NBTTagCompound nbt, CallbackInfo ci) {
         nbt.setInteger("CutCornersPumpRemainder", cc$pumpEnergy.remainder());
         nbt.setInteger("CutCornersPumpDivisor", cc$pumpEnergy.divisor());
     }
 
-    @Inject(method = "loadNBTData", at = @At("TAIL"))
+    @Inject(method = "loadNBTData", at = @At("TAIL"), require = 1)
     private void cc$loadEnergy(NBTTagCompound nbt, CallbackInfo ci) {
         cc$pumpEnergy.restore(nbt.getInteger("CutCornersPumpRemainder"), nbt.getInteger("CutCornersPumpDivisor"));
     }

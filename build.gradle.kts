@@ -11,7 +11,7 @@ providers.gradleProperty("buildJvmVendor").orNull?.let { requestedVendor ->
 }
 
 elytraModpackVersion {
-    gtnhVersion = "2.9.0"
+    gtnhVersion = "2.9.3"
     attachManifestVersionToJar = true
 }
 

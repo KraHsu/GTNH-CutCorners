@@ -17,14 +17,11 @@ public final class MixinConfigPlugin implements IMixinConfigPlugin {
     @Override public void postApply(String target, ClassNode node, String mixin, IMixinInfo info) {}
 
     @Override public boolean shouldApplyMixin(String target, String mixin) {
-        boolean allowed = true;
         if (mixin.endsWith(".thaumcraft.ShapedArcaneRecipeNullFix")) {
-            allowed = DevelopmentEnvironmentTester.isDevEnvironment();
-        } else if (mixin.contains(".crops_nh.")) {
-            allowed = Loader.isModLoaded("cropsnh");
-        } else if (mixin.contains(".tconstruct.")) {
-            allowed = Loader.isModLoaded("TConstruct");
-        } else if (mixin.contains(".forestry.")) {
+            return DevelopmentEnvironmentTester.isDevEnvironment();
+        }
+        boolean allowed = true;
+        if (mixin.contains(".forestry.")) {
             allowed = Loader.isModLoaded("Forestry");
         }
         if (!allowed) CutCornersMixinRecorder.notApplied(mixin, "Native runtime/environment condition not met");

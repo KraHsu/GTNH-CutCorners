@@ -22,6 +22,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraftforge.common.DimensionManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
@@ -175,11 +176,14 @@ class CutCornersCommand extends CommandBase {
         switch (args.size()) {
             case 0 -> { // no more coordinates, we do raytrace.
                 if (sender instanceof EntityPlayer player) {
-                    world.set(player.worldObj);
-                    MovingObjectPosition mop = RayTracer.reTrace(world.get(), player);
-                    if (mop.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
-                        sender.addChatMessage(new ChatComponentText("Not a valid block target"));
-                        return;
+                    World playerWorld = player.worldObj;
+                    if (playerWorld == null) {
+                        throw new CommandException("Unable to determine the world");
+                    }
+                    world.set(playerWorld);
+                    MovingObjectPosition mop = RayTracer.reTrace(playerWorld, player);
+                    if (mop == null || mop.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
+                        throw new CommandException("Not a valid block target");
                     }
                     coordinate.set(0, mop.blockX);
                     coordinate.set(1, mop.blockY);
@@ -188,19 +192,22 @@ class CutCornersCommand extends CommandBase {
                     throw new CommandException("You must be a player to use raytrace");
                 }
             }
-            case 1 -> {
-                sender.addChatMessage(new ChatComponentText("Missing y and z"));
-            }
-            case 2 -> {
-                sender.addChatMessage(new ChatComponentText("Missing z"));
-            }
+            case 1 -> throw new CommandException("Missing y and z");
+            case 2 -> throw new CommandException("Missing z");
             default -> { // more than or equals to 3
                 coordinate.set(0, parseInt(sender, removeFirst(args)));
                 coordinate.set(1, parseInt(sender, removeFirst(args)));
                 coordinate.set(2, parseInt(sender, removeFirst(args)));
                 if (!args.isEmpty()) { // optional dim argument
                     int dim = parseInt(sender, removeFirst(args));
-                    world.set(MinecraftServer.getServer().worldServerForDimension(dim));
+                    MinecraftServer server = MinecraftServer.getServer();
+                    World dimWorld = (server != null && DimensionManager.isDimensionRegistered(dim))
+                        ? server.worldServerForDimension(dim)
+                        : null;
+                    if (dimWorld == null) {
+                        throw new CommandException("Unknown dimension: %s", dim);
+                    }
+                    world.set(dimWorld);
                 } else if (sender instanceof EntityPlayer player) {
                     world.set(player.worldObj);
                 } else {
@@ -208,6 +215,9 @@ class CutCornersCommand extends CommandBase {
                         "Unable to determine the dimension. You must either be a player or provide [dim] argument");
                 }
             }
+        }
+        if (world.get() == null) {
+            throw new CommandException("Unable to determine the world");
         }
     }
 }

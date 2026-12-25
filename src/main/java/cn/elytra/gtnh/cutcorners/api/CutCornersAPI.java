@@ -25,7 +25,7 @@ public final class CutCornersAPI {
     }
 
     public static boolean isDev() {
-        return (boolean) Launch.blackboard.get("fml.deobfuscatedEnvironment");
+        return Launch.blackboard != null && Boolean.TRUE.equals(Launch.blackboard.get("fml.deobfuscatedEnvironment"));
     }
 
     public static void reloadConfig() {
@@ -36,20 +36,26 @@ public final class CutCornersAPI {
         ConfigurationManager.save(CONFIG_CLASS);
     }
 
+    @Deprecated
     public static boolean isMTEAccelerated(Class<?> c) {
         return NewConfig.MTE_ACCELERATION_CLASS.get().contains(c);
     }
 
+    @Deprecated
     public static void addMTEAccelerated(Class<?> c) {
+        NewConfig.init();
         NewConfig.mteAccelerationClass = ArrayUtils.add(NewConfig.mteAccelerationClass, c.getCanonicalName());
-        saveConfig();
+        ConfigurationManager.save(NewConfig.class);
     }
 
+    @Deprecated
     public static void removeMTEAccelerated(Class<?> c) {
+        NewConfig.init();
         NewConfig.mteAccelerationClass = ArrayUtils.removeElements(NewConfig.mteAccelerationClass, c.getCanonicalName());
-        saveConfig();
+        ConfigurationManager.save(NewConfig.class);
     }
 
+    @Deprecated
     public static Class<?>[] getMTEAccelerated() {
         return NewConfig.MTE_ACCELERATION_CLASS.get().toArray(new Class<?>[0]);
     }

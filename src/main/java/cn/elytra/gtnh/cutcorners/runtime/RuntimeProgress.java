@@ -54,30 +54,52 @@ public final class RuntimeProgress {
     private static final ClassValue<Boolean> HEAT_CLASS = new ClassValue<Boolean>() {
         @Override protected Boolean computeValue(Class<?> type) { return matches(type, HEAT_EXCHANGERS); }
     };
+    private static final java.lang.reflect.Field PURIFICATION_CONTROLLER_SET = resolveField(
+        MTEPurificationUnitBase.class, "controllerSet");
+    private static java.lang.reflect.Field resolveField(Class<?> owner, String name) {
+        try {
+            java.lang.reflect.Field field = owner.getDeclaredField(name);
+            field.setAccessible(true);
+            return field;
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
+    }
+    private static boolean hasPendingControllerLink(MTEPurificationUnitBase<?> unit) {
+        if (PURIFICATION_CONTROLLER_SET == null) return false;
+        try {
+            return PURIFICATION_CONTROLLER_SET.getBoolean(unit);
+        } catch (IllegalAccessException e) {
+            return false;
+        }
+    }
     private static boolean matches(Class<?> type, java.util.Set<String> names) {
         for (Class<?> c = type; c != null; c = c.getSuperclass()) if (names.contains(c.getName())) return true;
         return false;
     }
     public static int processingSpeed() { return RuntimeConfig.gregTech ? speed() : 1; }
-    private static boolean blacklisted(RecipeMap<?> map) {
-        if (map != null && RuntimeConfig.recipeMapBlacklist != null)
-            for (String excluded : RuntimeConfig.recipeMapBlacklist) if (map.unlocalizedName.equals(excluded)) return true;
+    public static boolean isBlacklisted(RecipeMap<?> map) {
+        String[] blacklist = RuntimeConfig.recipeMapBlacklist;
+        if (map != null && blacklist != null)
+            for (String excluded : blacklist) if (map.unlocalizedName.equals(excluded)) return true;
         return false;
     }
-    /** A connected purification plant must use one clock, including blacklist exclusions. */
+    /** A connected purification plant must use one clock, capped at <=20x and respecting blacklists. */
     public static int purificationSpeed(Object machine) {
-        if (processingSpeed() <= 1) return 1;
+        int speed = ProgressMath.purificationSpeed(processingSpeed());
+        if (speed <= 1) return 1;
         MTEPurificationPlant plant = machine instanceof MTEPurificationPlant ? (MTEPurificationPlant) machine : null;
         if (machine instanceof MTEPurificationUnitBase) {
             MTEPurificationUnitBase<?> unit = (MTEPurificationUnitBase<?>) machine;
-            if (blacklisted(unit.getRecipeMap())) return 1;
+            if (isBlacklisted(unit.getRecipeMap())) return 1;
             plant = unit.getController();
+            if (plant == null && hasPendingControllerLink(unit)) return 1;
         }
         if (plant != null) {
             for (gregtech.common.tileentities.machines.multi.purification.LinkedPurificationUnit link : plant.getLinkedUnits())
-                if (blacklisted(link.metaTileEntity().getRecipeMap())) return 1;
+                if (isBlacklisted(link.metaTileEntity().getRecipeMap())) return 1;
         }
-        return processingSpeed();
+        return speed;
     }
     public static int otherSpeed() { return RuntimeConfig.otherMachines ? speed() : 1; }
     public static int miningSpeed() { return RuntimeConfig.mining ? processingSpeed() : 1; }
@@ -116,10 +138,11 @@ public final class RuntimeProgress {
         } else if (machine instanceof RecipeMapWorkable) {
             map = ((RecipeMapWorkable) machine).getRecipeMap();
         }
-        if (blacklisted(map)) return 1;
+        if (isBlacklisted(map)) return 1;
         return ProgressMath.increment(progress, maximum, speed());
     }
 
+    public static int furnaceSpeed() { return RuntimeConfig.furnaces ? speed() : 1; }
     public static int furnaceDuration(int original) {
         return RuntimeConfig.furnaces ? ProgressMath.duration(original, speed()) : original;
     }

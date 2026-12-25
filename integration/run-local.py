@@ -23,15 +23,15 @@ assert not a.work.exists(),'Refusing to overwrite an existing test directory'
 shutil.copytree(a.template,a.work)
 if a.accept_eula:(a.work/'eula.txt').write_text('eula=true\n')
 for mod in (a.work/'mods').glob('*'):
- if mod.name=='seedroller-probe.jar' or mod.name.lower().startswith(('cutcorners-','conditional_mixin-')):mod.unlink()
+ if mod.name=='seedroller-probe.jar' or mod.name.lower().startswith(('cutcorners-','gtnhmodify-','conditional_mixin-')):mod.unlink()
 for path in [a.mod]:shutil.copy2(path,a.work/'mods'/path.name)
 (a.work/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nwhite-list=true\nmax-players=1\nlevel-name=RuntimeTestWorld\nlevel-seed=1\nlevel-type=FLAT\ngenerator-settings=2;7,2x3,2;1;\nview-distance=2\nmax-tick-time=-1\nenable-rcon=false\nenable-query=false\n')
-java=a.java.resolve();javac=java.with_name('javac');jar=java.with_name('jar');build=a.work/'checks-build';build.mkdir()
-forge=a.work/'forge-1.7.10-10.13.4.1614-1.7.10-universal.jar'
+java=a.java.resolve();javac=java.with_name('javac');jar=java.with_name('jar');build=a.work/'checks-build';build.mkdir();native_build=a.work/'native-build';native_build.mkdir()
+forge=next(a.work.glob('forge-*.jar'),a.work/'forge-1.7.10-10.13.4.1614-1.7.10-universal.jar')
 subprocess.run([str(javac),'--release','8','-Xlint:-options','-cp',str(forge),'-d',str(build),str(ROOT/'integration/CompatHarness.java')],check=True)
 subprocess.run([str(jar),'cf',str(a.work/'mods/runtime-harness.jar'),'-C',str(build),'.'],check=True)
-subprocess.run([str(javac),'--release','8','-Xlint:-options','-d',str(build),str(ROOT/'integration/NativeChecks.java')],check=True)
-subprocess.run([str(jar),'cf',str(a.work/'native-checks.jar'),'-C',str(build),'runtimechecks/NativeChecks.class','-C',str(build),'runtimechecks/NativeChecks$Base.class'],check=True)
+subprocess.run([str(javac),'--release','8','-Xlint:-options','-d',str(native_build),str(ROOT/'integration/NativeChecks.java')],check=True)
+subprocess.run([str(jar),'cf',str(a.work/'native-checks.jar'),'-C',str(native_build),'.'],check=True)
 with (a.work/'server.log').open('w') as log:
  proc=subprocess.Popen([str(java),'-Xms1G','-Xmx6G','-XX:ActiveProcessorCount=4','-Djava.awt.headless=true','-Duser.language=en','@java9args.txt','-jar','lwjgl3ify-forgePatches.jar','nogui'],cwd=a.work,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
  (a.work/'pid').write_text(str(proc.pid))

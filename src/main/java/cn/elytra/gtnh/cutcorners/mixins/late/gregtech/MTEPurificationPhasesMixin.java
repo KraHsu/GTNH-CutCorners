@@ -16,7 +16,8 @@ public abstract class MTEPurificationPhasesMixin extends MTEMultiBlockBase {
         if (cc$virtualPhase || speed <= 1 || mMaxProgresstime <= 0) return;
         cc$virtualPhase = true;
         try {
-            // Continuous virtual tick sequence preserves every modulo-20 phase, even at >20x.
+            // Continuous virtual tick sequence preserves every modulo-20 phase;
+            // capped at <=20x so at most one sensor-reaction phase fires per real tick.
             for (int i = 0; i < speed && mMaxProgresstime > 0; i++) runMachine(base, tick * speed + i);
         } finally { cc$virtualPhase = false; }
         ci.cancel();

@@ -15,7 +15,8 @@ public abstract class TileAlchemyFurnaceMixin {
         at = @At(
             value = "FIELD",
             target = "Lthaumcraft/common/tiles/TileAlchemyFurnace;smeltTime:I",
-            opcode = Opcodes.PUTFIELD))
+            opcode = Opcodes.PUTFIELD),
+        require = 1)
     private void gtnhcc$overwriteSmeltingTime(TileAlchemyFurnace furnace, int smeltTime) {
         // furnace.smeltTime = ThaumcraftHandler.handle(furnace, smeltTime);
         furnace.smeltTime = CutCorners.getStrategy().getThaumcraftFurnaceSmeltingTime(smeltTime);

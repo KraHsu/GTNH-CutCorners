@@ -3,6 +3,7 @@ import java.lang.reflect.*;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 import java.security.MessageDigest;
 public class NativeChecks {
@@ -69,32 +70,60 @@ public class NativeChecks {
   result.put("cook_progress",get(tile,"furnaceCookTime","field_145961_j"));result.put("ticks",ticks);result.put("completed",output!=null);result.put("output",output==null?null:items(new Object[]{output}));return result;
  }
 
+ static String gzipSha256(Path path)throws Exception{
+  MessageDigest md=MessageDigest.getInstance("SHA-256");
+  byte[] buf=new byte[8192];
+  try(InputStream in=new GZIPInputStream(Files.newInputStream(path))){
+   int n;while((n=in.read(buf))!=-1)md.update(buf,0,n);
+  }
+  StringBuilder s=new StringBuilder();
+  for(byte b:md.digest()){s.append("0123456789abcdef".charAt((b&255)>>>4));s.append("0123456789abcdef".charAt(b&15));}
+  return s.toString();
+ }
+
  public static void run(String output)throws Exception {
   Map<String,Object> report=new LinkedHashMap<String,Object>();
   try { report.put("network",network());report.putAll(snapshot());Files.move(Paths.get("recipes.tsv.gz"),Paths.get("recipes-before.tsv.gz"),StandardCopyOption.REPLACE_EXISTING);
-   report.put("furnace",furnace()); report.put("primitiveMachines",primitiveMachines()); report.put("nativeMachines",machines());report.put("researchStation",research());report.put("diskReload",reload());snapshot();report.put("status","passed"); }
+   report.put("furnace",furnace()); report.put("primitiveMachines",primitiveMachines()); report.put("nativeMachines",machines());report.put("researchStation",research());report.put("diskReload",reload());snapshot();
+   String beforeHash=gzipSha256(Paths.get("recipes-before.tsv.gz"));String afterHash=gzipSha256(Paths.get("recipes.tsv.gz"));
+   check(beforeHash.equals(afterHash),"GT recipe snapshot changed across runtime checks: "+beforeHash+" != "+afterHash);
+   report.put("recipes_sha256_before",beforeHash);report.put("recipes_sha256_after",afterHash);report.put("recipes_unchanged",true);
+   report.put("status","passed"); }
   catch(Throwable error){error.printStackTrace();report.put("status","failed");report.put("error",error.toString());}
   Object gson=c("com.google.gson.Gson").newInstance();String json=(String)gson.getClass().getMethod("toJson",Object.class).invoke(gson,report);Files.write(Paths.get(output),json.getBytes("UTF-8"));
  }
  static Object network()throws Exception {
   Class<?> registryType=c("cpw.mods.fml.common.network.NetworkRegistry"),containerType=c("cpw.mods.fml.common.ModContainer"),holderType=c("cpw.mods.fml.common.network.internal.NetworkModHolder"),sideType=c("cpw.mods.fml.relauncher.Side");
-  Object registry=get(registryType,"INSTANCE"),side=get(sideType,"CLIENT");
+  Object registry=get(registryType,"INSTANCE"),clientSide=get(sideType,"CLIENT"),serverSide=get(sideType,"SERVER");
   Map<?,?> holders=(Map<?,?>)registryType.getMethod("registry").invoke(registry);
-  Map<String,String> client=new TreeMap<String,String>();Map<String,Object> byId=new HashMap<String,Object>();
+  Map<String,String> remote=new TreeMap<String,String>();Map<String,Object> byId=new HashMap<String,Object>();
   for(Map.Entry<?,?> entry:holders.entrySet()){
    String id=(String)containerType.getMethod("getModId").invoke(entry.getKey());String version=(String)containerType.getMethod("getVersion").invoke(entry.getKey());
-   client.put(id,version);byId.put(id,entry.getValue());
+   remote.put(id,version);byId.put(id,entry.getValue());
   }
-  boolean noDependency=!client.containsKey("conditional_mixin");
-  client.remove("CutCorners");client.remove("conditional_mixin");client.remove("runtimecompatchecks");
+  boolean noDependency=!remote.containsKey("conditional_mixin");
+  remote.remove("CutCorners");remote.remove("conditional_mixin");remote.remove("runtimecompatchecks");
   Method checkRemote=holderType.getMethod("check",Map.class,sideType);
-  List<String> rejected=new ArrayList<String>();
-  for(Map.Entry<String,Object> entry:byId.entrySet())if(!(Boolean)checkRemote.invoke(entry.getValue(),client,side))rejected.add(entry.getKey());
-  boolean cutCornersAccepted=(Boolean)checkRemote.invoke(byId.get("CutCorners"),client,side);
-  Map<String,String> missingRequired=new TreeMap<String,String>(client);missingRequired.remove("gregtech");
-  boolean requiredRejected=!(Boolean)checkRemote.invoke(byId.get("gregtech"),missingRequired,side);
-  Map<String,Object> result=new LinkedHashMap<String,Object>();result.put("conditional_mixin_absent_from_server",noDependency);result.put("client_omits",Arrays.asList("CutCorners","conditional_mixin","runtimecompatchecks"));result.put("cutcorners_accepts_missing_client_mod",cutCornersAccepted);result.put("all_registered_server_checkers_rejected",rejected);result.put("missing_gregtech_still_rejected",requiredRejected);
-  check(noDependency,"External dependency unexpectedly loaded");check(cutCornersAccepted && rejected.isEmpty(),"Clean client rejected by "+rejected);check(requiredRejected,"Required GregTech network check bypassed");
+  List<String> rejectedClient=new ArrayList<String>();
+  for(Map.Entry<String,Object> entry:byId.entrySet())if(!(Boolean)checkRemote.invoke(entry.getValue(),remote,clientSide))rejectedClient.add(entry.getKey());
+  boolean cutCornersAcceptsCleanClient=(Boolean)checkRemote.invoke(byId.get("CutCorners"),remote,clientSide);
+  boolean cutCornersAcceptsCleanServer=(Boolean)checkRemote.invoke(byId.get("CutCorners"),remote,serverSide);
+  List<String> rejectedServer=new ArrayList<String>();
+  for(Map.Entry<String,Object> entry:byId.entrySet())if(!(Boolean)checkRemote.invoke(entry.getValue(),remote,serverSide))rejectedServer.add(entry.getKey());
+  Map<String,String> missingRequired=new TreeMap<String,String>(remote);missingRequired.remove("gregtech");
+  boolean requiredClientRejected=!(Boolean)checkRemote.invoke(byId.get("gregtech"),missingRequired,clientSide);
+  Map<String,Object> result=new LinkedHashMap<String,Object>();
+  result.put("conditional_mixin_absent_from_server",noDependency);
+  result.put("remote_omits",Arrays.asList("CutCorners","conditional_mixin","runtimecompatchecks"));
+  result.put("cutcorners_accepts_missing_client_mod",cutCornersAcceptsCleanClient);
+  result.put("cutcorners_accepts_missing_server_mod",cutCornersAcceptsCleanServer);
+  result.put("all_registered_server_checkers_rejected",rejectedClient);
+  result.put("all_registered_client_checkers_rejected",rejectedServer);
+  result.put("missing_gregtech_still_rejected",requiredClientRejected);
+  check(noDependency,"External dependency unexpectedly loaded");
+  check(cutCornersAcceptsCleanClient && rejectedClient.isEmpty(),"Clean client rejected by "+rejectedClient);
+  check(cutCornersAcceptsCleanServer,"CutCorners client rejected server without CutCorners");
+  check(requiredClientRejected,"Required GregTech network check bypassed");
   return result;
  }
 
@@ -314,7 +343,10 @@ public class NativeChecks {
  static Object reload()throws Exception{
   Path path=Paths.get("config/CutCornersRuntime.cfg");byte[] original=Files.readAllBytes(path);Class<?> cfg=c("cn.elytra.gtnh.cutcorners.config.RuntimeConfig");
   try{
-   String content=new String(original,"UTF-8").replace("I:multiplier=10","I:multiplier=3");Files.write(path,content.getBytes("UTF-8"));c("cn.elytra.gtnh.cutcorners.api.CutCornersAPI").getMethod("reloadConfig").invoke(null);
+   String beforeText=new String(original,"UTF-8");
+   check(beforeText.matches("(?s).*I:multiplier=\\d+.*"),"Missing I:multiplier entry in CutCornersRuntime.cfg");
+   String content=beforeText.replaceFirst("I:multiplier=\\d+","I:multiplier=3");
+   Files.write(path,content.getBytes("UTF-8"));c("cn.elytra.gtnh.cutcorners.api.CutCornersAPI").getMethod("reloadConfig").invoke(null);
    check(cfg.getField("multiplier").getInt(null)==3,"reload did not reread on-disk multiplier");
    return machineCase("disk reload 3x",prototype("macerator",1),200,3,true,true,false);
   }finally{Files.write(path,original);c("cn.elytra.gtnh.cutcorners.api.CutCornersAPI").getMethod("reloadConfig").invoke(null);}

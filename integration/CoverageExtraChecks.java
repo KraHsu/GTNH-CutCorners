@@ -43,7 +43,18 @@ public class CoverageExtraChecks extends NativeChecks {
         MethodVisitor m=w.visitMethod(Opcodes.ACC_PUBLIC,"drainCondensate","(Lappeng/api/storage/data/IAEFluidStack;)V",null,null);m.visitCode();
         m.visitVarInsn(Opcodes.ALOAD,0);m.visitInsn(Opcodes.DUP);m.visitFieldInsn(Opcodes.GETFIELD,a,"drained","J");m.visitVarInsn(Opcodes.ALOAD,1);m.visitMethodInsn(Opcodes.INVOKEINTERFACE,"appeng/api/storage/data/IAEFluidStack","getStackSize","()J",true);m.visitInsn(Opcodes.LADD);m.visitFieldInsn(Opcodes.PUTFIELD,a,"drained","J");m.visitVarInsn(Opcodes.ALOAD,1);m.visitInsn(Opcodes.LCONST_0);m.visitMethodInsn(Opcodes.INVOKEINTERFACE,"appeng/api/storage/data/IAEFluidStack","setStackSize","(J)Lappeng/api/storage/data/IAEStack;",true);m.visitInsn(Opcodes.POP);m.visitInsn(Opcodes.RETURN);m.visitMaxs(5,2);m.visitEnd();w.visitEnd();assemblerFixture=loader.make(a.replace('/','.'),w.toByteArray());
         String l="runtimechecks/generated/LoS",h="tectech/thing/metaTileEntity/hatch/bec/MTEHatchLoS";w=new ClassWriter(0);w.visit(Opcodes.V1_8,Opcodes.ACC_PUBLIC,l,null,h,null);fields(w,"assembler","Lgregtech/api/metatileentity/MetaTileEntity;");getter(w,l,"getOwner","()Lgregtech/api/metatileentity/MetaTileEntity;","assembler","Lgregtech/api/metatileentity/MetaTileEntity;",Opcodes.ARETURN);m=w.visitMethod(Opcodes.ACC_PUBLIC,"getConnectedHatch","()L"+h+";",null,null);m.visitCode();m.visitVarInsn(Opcodes.ALOAD,0);m.visitInsn(Opcodes.ARETURN);m.visitMaxs(1,1);m.visitEnd();w.visitEnd();losFixture=loader.make(l.replace('/','.'),w.toByteArray());
-        l="runtimechecks/generated/Pause";h="tectech/thing/metaTileEntity/hatch/bec/MTEHatchIONodeController";w=new ClassWriter(0);w.visit(Opcodes.V1_8,Opcodes.ACC_PUBLIC,l,null,h,null);fields(w,"mode","L"+h+"$Mode;");getter(w,l,"getMode","()L"+h+"$Mode;","mode","L"+h+"$Mode;",Opcodes.ARETURN);m=w.visitMethod(Opcodes.ACC_PUBLIC,"receivingSignal","()Z",null,null);m.visitCode();m.visitInsn(Opcodes.ICONST_1);m.visitInsn(Opcodes.IRETURN);m.visitMaxs(1,1);m.visitEnd();w.visitEnd();pauseFixture=loader.make(l.replace('/','.'),w.toByteArray());
+        l="runtimechecks/generated/Pause";h="tectech/thing/metaTileEntity/hatch/bec/MTEHatchIONodeController";w=new ClassWriter(0);w.visit(Opcodes.V1_8,Opcodes.ACC_PUBLIC,l,null,h,null);
+        boolean splitPause=false;
+        try{c("tectech.thing.metaTileEntity.hatch.bec.MTEHatchIONodeController$PauseMode");splitPause=true;}catch(ClassNotFoundException ignored){}
+        if(splitPause){
+            fields(w,"control","L"+h+"$Control;","pauseMode","L"+h+"$PauseMode;");
+            getter(w,l,"getControl","()L"+h+"$Control;","control","L"+h+"$Control;",Opcodes.ARETURN);
+            getter(w,l,"getPauseMode","()L"+h+"$PauseMode;","pauseMode","L"+h+"$PauseMode;",Opcodes.ARETURN);
+        }else{
+            fields(w,"mode","L"+h+"$Mode;");
+            getter(w,l,"getMode","()L"+h+"$Mode;","mode","L"+h+"$Mode;",Opcodes.ARETURN);
+        }
+        m=w.visitMethod(Opcodes.ACC_PUBLIC,"receivingSignal","()Z",null,null);m.visitCode();m.visitInsn(Opcodes.ICONST_1);m.visitInsn(Opcodes.IRETURN);m.visitMaxs(1,1);m.visitEnd();w.visitEnd();pauseFixture=loader.make(l.replace('/','.'),w.toByteArray());
     }
     static Object allocate(Class<?> type)throws Exception {Class<?> u=c("sun.misc.Unsafe");return u.getMethod("allocateInstance",Class.class).invoke(get(u,"theUnsafe"),type);}
     static Map<String,Object> bec(int speed,String mode)throws Exception {
@@ -54,7 +65,17 @@ public class CoverageExtraChecks extends NativeChecks {
         Class<?> tier=c("gregtech.api.enums.NaniteTier"),step=c("tectech.thing.metaTileEntity.multi.bec.MTEBECIONode$RecipeStep");Constructor<?> ctor=step.getDeclaredConstructor(tier,int.class,int.class,int.class);ctor.setAccessible(true);
         List<Object> steps=new ArrayList<Object>();steps.add(ctor.newInstance(get(tier,"Carbon"),0,20,0));steps.add(ctor.newInstance(get(tier,mode.equals("tier-gate")?"Silver":"Carbon"),20,200,1));set(node,"recipeSteps",steps);
         Object required=c("tectech.mechanics.boseEinsteinCondensate.CondensateList").newInstance(),consumed=required.getClass().newInstance();Object water=c("net.minecraftforge.fluids.FluidRegistry").getMethod("getFluid",String.class).invoke(null,"water");required.getClass().getMethod("addTo",Object.class,long.class).invoke(required,water,12L);set(node,"requiredCondensate",required);set(node,"consumedCondensate",consumed);
-        if(mode.startsWith("pause")){Object pause=allocate(pauseFixture);set(pause,"mode",get(c("tectech.thing.metaTileEntity.hatch.bec.MTEHatchIONodeController$Mode"),mode.equals("pause-step")?"PAUSE_STEP":"PAUSE_INSTANT"));((List)get(node,"controllerHatches")).add(pause);}
+        if(mode.startsWith("pause")){
+            Object pause=allocate(pauseFixture);
+            String target=mode.equals("pause-step")?"PAUSE_STEP":"PAUSE_INSTANT";
+            try{
+                set(pause,"control",get(c("tectech.thing.metaTileEntity.hatch.bec.MTEHatchIONodeController$Control"),"PAUSE"));
+                set(pause,"pauseMode",get(c("tectech.thing.metaTileEntity.hatch.bec.MTEHatchIONodeController$PauseMode"),target));
+            }catch(ClassNotFoundException ignored){
+                set(pause,"mode",get(c("tectech.thing.metaTileEntity.hatch.bec.MTEHatchIONodeController$Mode"),target));
+            }
+            ((List)get(node,"controllerHatches")).add(pause);
+        }
         declared(c("tectech.thing.metaTileEntity.multi.bec.MTEBECIONode"),"incrementProgressTime").invoke(node);
         int after=((Number)get(node,"mProgresstime")).intValue();int expected=(mode.equals("unpowered")||mode.equals("no-nanites")||mode.equals("pause-instant"))?before:mode.equals("tier-gate")||mode.equals("pause-step")?Math.min(20,before+speed):before+speed;
         check(after==expected,"BEC "+mode+" progress "+after+" expected "+expected);long drained=((Number)get(assembler,"drained")).longValue();check(drained==0||drained==12,"BEC duplicated condensate "+drained);
